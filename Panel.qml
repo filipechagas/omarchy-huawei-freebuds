@@ -35,6 +35,9 @@ Ui.Panel {
     readonly property var selectedAddress: currentView.selectedAddress || null
     readonly property var markedAddress: currentView.markedAddress || null
     readonly property bool hasService: freebuds !== null && freebuds !== undefined
+    // Popup content sits on the popup surface, not the bar: barForeground adapts
+    // to the wallpaper when the bar is transparent and can turn dark there.
+    readonly property color panelForeground: bar ? dynamicProperty(bar, "foreground") : Commons.Color.foreground
     readonly property bool verticalBar: dynamicProperty(bar, "vertical") === true
     readonly property var barFontFamily: dynamicProperty(bar, "fontFamily")
     readonly property string fontFamily: typeof barFontFamily === "string" ? barFontFamily : Commons.Style.fontFamily
@@ -390,12 +393,12 @@ Ui.Panel {
                     Ui.PanelHero {
                         title: "FreeBuds Pro 5"
                         meta: root.connectionText
-                        foreground: root.barForeground
+                        foreground: root.panelForeground
                         fontFamily: root.fontFamily
                         iconComponent: Component {
                             Text {
                                 text: "󰋋"
-                                color: root.barForeground
+                                color: root.panelForeground
                                 font.family: root.fontFamily
                                 font.pixelSize: root.displayFontSize
                                 Accessible.ignored: true
@@ -404,7 +407,7 @@ Ui.Panel {
                     }
 
                     Ui.PanelSeparator {
-                        foreground: root.barForeground
+                        foreground: root.panelForeground
                         Accessible.ignored: true
                     }
 
@@ -414,7 +417,7 @@ Ui.Panel {
 
                         Ui.PanelSectionHeader {
                             text: "STATUS"
-                            foreground: root.barForeground
+                            foreground: root.panelForeground
                             fontFamily: root.fontFamily
                         }
 
@@ -432,7 +435,7 @@ Ui.Panel {
                     }
 
                     Ui.PanelSeparator {
-                        foreground: root.barForeground
+                        foreground: root.panelForeground
                         Accessible.ignored: true
                     }
 
@@ -442,7 +445,7 @@ Ui.Panel {
 
                         Ui.PanelSectionHeader {
                             text: "BATTERY"
-                            foreground: root.barForeground
+                            foreground: root.panelForeground
                             fontFamily: root.fontFamily
                         }
 
@@ -483,13 +486,13 @@ Ui.Panel {
                         spacing: Commons.Style.space(8)
 
                         Ui.PanelSeparator {
-                            foreground: root.barForeground
+                            foreground: root.panelForeground
                             Accessible.ignored: true
                         }
 
                         Ui.PanelSectionHeader {
                             text: "NOISE CONTROL"
-                            foreground: root.barForeground
+                            foreground: root.panelForeground
                             fontFamily: root.fontFamily
                         }
 
@@ -527,7 +530,7 @@ Ui.Panel {
                                     selected: root.ancMode === modelData.key
                                     enabled: root.ancEnabled
                                     opacity: enabled ? 1 : 0.5
-                                    foreground: root.barForeground
+                                    foreground: root.panelForeground
                                     fontFamily: root.fontFamily
                                     hasCursor: root.cursorActive && root.cursorIndex === root.rowIndex("anc", modelData.key)
                                     onClicked: if (root.hasService)
@@ -573,13 +576,13 @@ Ui.Panel {
                         Accessible.name: "FreeBuds candidates"
 
                         Ui.PanelSeparator {
-                            foreground: root.barForeground
+                            foreground: root.panelForeground
                             Accessible.ignored: true
                         }
 
                         Ui.PanelSectionHeader {
                             text: "DEVICE"
-                            foreground: root.barForeground
+                            foreground: root.panelForeground
                             fontFamily: root.fontFamily
                         }
 
@@ -597,7 +600,7 @@ Ui.Panel {
                         visible: root.statusMessage !== ""
                         width: parent.width
                         text: root.statusMessage
-                        color: root.currentView.messageCode ? Commons.Color.muted : root.barForeground
+                        color: root.currentView.messageCode ? Commons.Color.muted : root.panelForeground
                         font.family: root.fontFamily
                         font.pixelSize: root.bodySmallFontSize
                         wrapMode: Text.WordWrap
@@ -614,7 +617,7 @@ Ui.Panel {
                         focusable: false
                         enabled: root.currentView.primaryActionEnabled === true
                         opacity: enabled ? 1 : 0.5
-                        foreground: root.barForeground
+                        foreground: root.panelForeground
                         fontFamily: root.fontFamily
                         hasCursor: root.cursorActive && root.cursorIndex === root.rowIndex("primary", root.currentView.primaryAction || "")
                         onClicked: root.activatePrimary()
@@ -659,7 +662,7 @@ Ui.Panel {
             width: infoRow.stacked ? infoRow.width : Math.min(implicitWidth, Math.max(0, infoRow.width - infoRow.columnSpacing))
             text: infoRow.label
             textFormat: Text.PlainText
-            color: root.barForeground
+            color: root.panelForeground
             font.family: root.fontFamily
             font.pixelSize: root.bodyFontSize
             elide: Text.ElideRight
@@ -674,7 +677,7 @@ Ui.Panel {
             width: infoRow.stacked ? infoRow.width : Math.max(0, infoRow.width - x)
             text: infoRow.value
             textFormat: Text.PlainText
-            color: root.barForeground
+            color: root.panelForeground
             font.family: root.fontFamily
             font.pixelSize: root.bodyFontSize
             font.bold: true
@@ -697,7 +700,7 @@ Ui.Panel {
         hasCursor: root.cursorActive && root.cursorIndex === actionIndex
         current: root.markedAddress === candidateRow.candidate.address
         bordered: true
-        foreground: root.barForeground
+        foreground: root.panelForeground
         enabled: root.hasService && !root.currentView.pending
         opacity: enabled ? 1 : 0.5
         onHasCursorChanged: if (hasCursor)
@@ -722,7 +725,7 @@ Ui.Panel {
             anchors.rightMargin: Commons.Style.space(8)
             text: candidateRow.candidate.displayLabel
             textFormat: Text.PlainText
-            color: root.barForeground
+            color: root.panelForeground
             font.family: root.fontFamily
             font.pixelSize: root.bodyFontSize
             font.bold: parent.current
@@ -736,7 +739,7 @@ Ui.Panel {
             anchors.rightMargin: Commons.Style.space(10)
             anchors.verticalCenter: parent.verticalCenter
             text: candidateRow.candidate.connected ? "Connected" : "Disconnected"
-            color: candidateRow.candidate.connected ? root.barForeground : Commons.Color.muted
+            color: candidateRow.candidate.connected ? root.panelForeground : Commons.Color.muted
             font.family: root.fontFamily
             font.pixelSize: root.captionFontSize
             font.bold: true
